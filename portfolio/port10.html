@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sudheer | Cyber Security Enthusiast</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background: #0f1e3d; /* Dark navy background */
+      color: #d6d9e0; /* Soft light gray */
+      font-family: 'Montserrat', sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1470&q=80');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      position: relative;
+      z-index: 0;
+    }
+    /* Overlay for readability */
+    .overlay {
+      background-color: rgba(15, 30, 61, 0.85);
+      min-height: 100vh;
+      padding-bottom: 4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header Hero */
+    header.hero {
+      padding: 7rem 2rem 5rem;
+      text-align: center;
+      color: #4db6ac; /* Muted cyan */
+      position: relative;
+    }
+    .profile-pic {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #4db6ac;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 0 12px rgba(77, 182, 172, 0.6);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .profile-pic:hover,
+    .profile-pic:focus {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(77, 182, 172, 0.8);
+      outline: none;
+    }
+    header.hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: #4db6ac;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      justify-content: center;
+    }
+
+    /* Waving hand emoji animation */
+    .wave {
+      display: inline-block;
+      animation-name: wave-animation;
+      animation-duration: 2.5s;
+      animation-iteration-count: infinite;
+      transform-origin: 70% 70%;
+      animation-timing-function: ease-in-out;
+    }
+    @keyframes wave-animation {
+      0%, 60%, 100% { transform: rotate(0deg); }
+      10% { transform: rotate(15deg); }
+      20% { transform: rotate(-10deg); }
+      30% { transform: rotate(15deg); }
+      40% { transform: rotate(-10deg); }
+      50% { transform: rotate(0deg); }
+    }
+
+    header.hero p {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: #a0b9b8;
+      margin-bottom: 1.5rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .btn {
+      display: inline-block;
+      background: #4db6ac;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(77, 182, 172, 0.4);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+      user-select: none;
+      cursor: pointer;
+      margin-top: 1.5rem;
+    }
+    .btn:hover,
+    .btn:focus {
+      background: #3a8c80;
+      box-shadow: 0 6px 15px rgba(58, 140, 128, 0.6);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    /* Navigation */
+    nav {
+      background: rgba(10, 20, 40, 0.9);
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: saturate(180%) blur(8px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+    nav a {
+      color: #a0b9b8;
+      font-weight: 600;
+      font-size: 1.05rem;
+      text-decoration: none;
+      padding-bottom: 4px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%;
+      height: 2px;
+      background: #4db6ac;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease;
+      border-radius: 2px;
+    }
+    nav a:hover,
+    nav a:focus {
+      color: #4db6ac;
+      outline: none;
+    }
+    nav a:hover::after,
+    nav a:focus::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    nav a.active {
+      color: #4db6ac;
+      font-weight: 700;
+    }
+    nav a.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 2rem;
+      max-width: 1100px;
+      margin: 3rem auto;
+      background: rgba(20, 40, 70, 0.85);
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(77, 182, 172, 0.25);
+      color: #c0d9d6;
+      transition: background 0.3s ease;
+    }
+    section:hover {
+      background: rgba(30, 60, 90, 0.9);
+    }
+
+    h2 {
+      font-size: 2.4rem;
+      margin-bottom: 1.8rem;
+      color: #4db6ac;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: #16394f;
+      padding: 1.8rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: #b0c9c7;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      user-select: none;
+    }
+    .card:hover,
+    .card:focus-within {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 30px rgba(77, 182, 172, 0.35);
+      outline: none;
+    }
+
+    .card strong {
+      color: #4db6ac;
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .card .btn {
+      align-self: flex-start;
+      font-size: 1rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 8px;
+      background: #4db6ac;
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 3px 10px rgba(77, 182, 172, 0.4);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .card .btn:hover,
+    .card .btn:focus {
+      background: #3a8c80;
+      box-shadow: 0 6px 15px rgba(58, 140, 128, 0.6);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    /* Social links */
+    .social-links {
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .social-links a {
+      margin: 0 0.5rem;
+      color: #4db6ac;
+      font-size: 1.5rem;
+      transition: color 0.3s ease, transform 0.3s ease;
+      display: inline-block;
+      cursor: pointer;
+    }
+    .social-links a:hover,
+    .social-links a:focus {
+      color: #3a8c80;
+      transform: scale(1.15);
+      outline: none;
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(10, 20, 40, 0.9);
+      color: #7ea8a1;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+      border-radius: 0 0 12px 12px;
+      user-select: none;
+      max-width: 1100px;
+      margin: 0 auto 2rem;
+      box-shadow: 0 -4px 15px rgba(77, 182, 172, 0.15) inset;
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      0% { opacity: 0; transform: translateY(-40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header.hero {
+        padding: 5rem 1.5rem 4rem;
+      }
+      header.hero h1 {
+        font-size: 2.5rem;
+      }
+      header.hero p {
+        font-size: 1.1rem;
+      }
+      nav {
+        gap: 1.25rem;
+        padding: 0.75rem 1rem;
+        flex-wrap: wrap;
+      }
+      nav a {
+        font-size: 1rem;
+      }
+      section {
+        padding: 3rem 1.5rem;
+      }
+      h2 {
+        font-size: 2rem;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .card {
+        padding: 1.5rem 1.25rem;
+        font-size: 1rem;
+      }
+      .btn {
+        font-size: 1rem;
+        padding: 0.7rem 1.5rem;
+      }
+      .social-links a {
+        font-size: 1.7rem;
+        margin: 0 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <header class="hero" data-aos="fade-down">
+      <img class="profile-pic" src="IMG-20250610-WA0022[1].jpg.jpg" alt="Sudheer Photo" tabindex="0" />
+      <h1>
+        Hi, I'm Sudheer 
+        <span class="wave" aria-label="waving hand emoji" role="img">👋</span>
+      </h1>
+      <p>Cyber Security Enthusiast | Python Developer | Ethical Hacker</p>
+      <a href="#contact" class="btn">Contact Me</a>
+    </header>
+
+    <nav>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#certs" class="nav-link">Certifications</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <main>
+      <section id="about" data-aos="fade-up">
+        <h2>About Me</h2>
+        <p style="text-align:center; max-width: 700px; margin: 0 auto;">
+          I'm a Computer Science student specializing in Cyber Security. I'm passionate about ethical hacking, python, data structures, and creating interactive websites.
+        </p>
+      </section>
+
+      <section id="skills" data-aos="zoom-in">
+        <h2>Skills</h2>
+        <div class="grid">
+          <div class="card" tabindex="0">Python</div>
+          <div class="card" tabindex="0">HTML &amp; CSS</div>
+          <div class="card" tabindex="0">Ethical Hacking</div>
+          <div class="card" tabindex="0">Penetration Testing</div>
+          <div class="card" tabindex="0">Data Structures</div>
+          <div class="card" tabindex="0">Visual Studio Code</div>
+        </div>
+      </section>
+
+      <section id="projects" data-aos="fade-up">
+        <h2>Projects</h2>
+        <div class="grid">
+          <div class="card" tabindex="0">
+            <strong>E-commerce Organic Store</strong><br />
+            <a class="btn" href="https://peaceful-bunny-eff4d0.netlify.app/" target="_blank" rel="noopener noreferrer">View Project</a>
+          </div>
+          <div class="card" tabindex="0">
+            <strong>Landing Page</strong><br />
+            <a class="btn" href="https://cyberelitelandingpageproject.netlify.app/" target="_blank" rel="noopener noreferrer">View Project</a>
+          </div>
+          <div class="card" tabindex="0">
+            <strong>Image Catcher Game</strong><br />
+            <a class="btn" href="https://5ngame.netlify.app/images/emojiproject/emoji" target="_blank" rel="noopener noreferrer">View Project</a>
+          </div>
+          <div class="card" tabindex="0">
+            <strong>Shape Clicker Game</strong><br />
+            <a class="btn" href="https://5ngame.netlify.app/images/shapeclickergame/shapeclicker" target="_blank" rel="noopener noreferrer">View Project</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="certs" data-aos="fade-up">
+        <h2>Certifications</h2>
+        <div class="grid">
+          <div class="card" tabindex="0">Ethical Hacking – ResilientShield</div>
+          <div class="card" tabindex="0">Cyber Forensics – Great Learning</div>
+          <div class="card" tabindex="0">Python Basics – Infosys Springboard</div>
+          <div class="card" tabindex="0">Sorting Algorithms – Infosys</div>
+          <div class="card" tabindex="0">Communication Skills – TCS IQN</div>
+          <div class="card" tabindex="0">Cyber Crime Introduction</div>
+        </div>
+      </section>
+
+      <section id="contact" data-aos="fade-up">
+        <h2>Contact</h2>
+        <p style="text-align:center; max-width: 600px; margin: 0 auto;">
+          Reach out to me for collaboration or just to say hi!
+        </p>
+        <p style="text-align:center; margin-top: 0.5rem;">
+          <strong>Email:</strong> 
+          <a href="mailto:donepudi.sudheer18072003@gmail.com" style="color:#4db6ac;">donepudi.sudheer18072003@gmail.com</a>
+        </p>
+        <p style="text-align:center; margin-top: 0.5rem;">
+          <strong>Phone:</strong> +91 7386086366
+        </p>
+        <div class="social-links" style="text-align:center; margin-top:1rem;">
+          <a href="https://www.linkedin.com/in/sudheer-d-577957310/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><i class="fab fa-linkedin"></i></a>
+          <a href="#" aria-label="GitHub Profile"><i class="fab fa-github"></i></a>
+        </div>
+      </section>
+    </main>
+    
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800,
+      easing: 'ease-in-out',
+      once: true,
+      mirror: false
+    });
+
+    // Highlight active nav link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a');
+
+    function activateNavLink() {
+      let scrollY = window.pageYOffset;
+
+      sections.forEach(current => {
+        const sectionHeight = current.offsetHeight;
+        const sectionTop = current.offsetTop - 120;
+        const sectionId = current.getAttribute('id');
+
+        if(scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            if(link.getAttribute('href') === '#' + sectionId) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    }
+
+    window.addEventListener('scroll', activateNavLink);
+    window.addEventListener('load', activateNavLink);
+  </script>
+</body>
+</html>

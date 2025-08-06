@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sudheer | Cyber Security Enthusiast</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  
+  <style>
+    /* Reset and base */
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: #e0e6f3;
+      background: #0f172a;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Technical background with animated dots and lines */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: radial-gradient(circle at 20% 30%, #00c6ff22, transparent 40%),
+                  radial-gradient(circle at 80% 70%, #00c6ff22, transparent 40%);
+      pointer-events: none;
+      z-index: 0;
+      animation: pulseBG 10s ease-in-out infinite alternate;
+    }
+    @keyframes pulseBG {
+      0% { background-position: 20% 30%, 80% 70%; }
+      100% { background-position: 25% 35%, 75% 65%; }
+    }
+
+    /* Overlay subtle grid lines */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image:
+        linear-gradient(rgba(0,198,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,198,255,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Container to keep content above background */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem 4rem;
+    }
+
+    /* Header Hero */
+    header.hero {
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 20px;
+      padding: 6rem 2rem 4rem;
+      text-align: center;
+      box-shadow: 0 0 30px #00c6ff99;
+      margin-top: 3rem;
+      animation: fadeInSlideDown 1s ease forwards;
+    }
+
+    .profile-pic {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #00c6ff;
+      margin-bottom: 1rem;
+      box-shadow: 0 0 25px #00c6ffaa;
+      transition: transform 0.4s ease;
+    }
+    .profile-pic:hover,
+    .profile-pic:focus {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 0 40px #00e0ffcc;
+      outline: none;
+    }
+
+    header.hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: #00e0ff;
+      margin-bottom: 0.25rem;
+      text-shadow: 0 0 10px #00e0ffaa;
+      animation: glowText 2.5s ease-in-out infinite alternate;
+    }
+    header.hero p {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #a0b9cc;
+      margin-bottom: 1.5rem;
+      animation: fadeInSlideUp 1.2s ease forwards;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(45deg, #00c6ff, #0073e6);
+      color: white;
+      padding: 0.85rem 2rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      box-shadow: 0 0 15px #00c6ffaa;
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+    .btn:hover,
+    .btn:focus {
+      background: linear-gradient(45deg, #0073e6, #00c6ff);
+      box-shadow: 0 0 25px #00e0ffcc;
+      transform: translateY(-3px) scale(1.05);
+      outline: none;
+    }
+
+    /* Navigation */
+    nav {
+      background: rgba(0, 0, 0, 0.85);
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      padding: 1.25rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 15px #00c6ff44;
+      border-radius: 0 0 20px 20px;
+      backdrop-filter: saturate(180%) blur(10px);
+    }
+    nav a {
+      color: #a0b9cc;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-decoration: none;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -6px;
+      width: 100%;
+      height: 3px;
+      background: #00c6ff;
+      border-radius: 3px;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease;
+    }
+    nav a:hover,
+    nav a:focus {
+      color: #00c6ff;
+      outline: none;
+    }
+    nav a:hover::after,
+    nav a:focus::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Sections */
+    section {
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 20px;
+      margin: 3rem 0;
+      padding: 3rem 2rem;
+      box-shadow: 0 0 30px #00c6ff66;
+      animation: fadeInSlideUp 1s ease forwards;
+    }
+
+    h2 {
+      font-size: 2.8rem;
+      color: #00c6ff;
+      text-align: center;
+      margin-bottom: 2rem;
+      font-weight: 700;
+      text-shadow: 0 0 8px #00c6ffaa;
+    }
+
+    /* Grid for cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+    }
+
+    /* Cards */
+    .card {
+      background: #1e293b;
+      padding: 2.5rem 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 198, 255, 0.3);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: default;
+      color: #cbd5e1;
+      font-weight: 600;
+      font-size: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      user-select: none;
+    }
+    .card:hover,
+    .card:focus-within {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 15px 35px #00c6ffcc;
+      outline: none;
+    }
+
+    /* Project card buttons */
+    .card strong {
+      color: #00e0ff;
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 6px #00e0ffaa;
+    }
+    .card .btn {
+      align-self: flex-start;
+      font-size: 1rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 10px;
+      box-shadow: 0 0 15px #00c6ffaa;
+      transition: all 0.3s ease;
+    }
+    .card .btn:hover,
+    .card .btn:focus {
+      box-shadow: 0 0 25px #00e0ffcc;
+      transform: translateY(-3px) scale(1.1);
+      outline: none;
+    }
+
+    /* Social links */
+    .social-links {
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+    .social-links a {
+      margin: 0 0.75rem;
+      color: #00c6ff;
+      font-size: 2rem;
+      transition: transform 0.3s ease, color 0.3s ease;
+      display: inline-block;
+    }
+    .social-links a:hover,
+    .social-links a:focus {
+      transform: scale(1.4);
+      color: #00e0ff;
+      outline: none;
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(0, 0, 0, 0.85);
+      color: #a0b9cc;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.95rem;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 -5px 15px #00c6ff44 inset;
+      user-select: none;
+    }
+
+    /* Animations */
+    @keyframes fadeInSlideDown {
+      0% { opacity: 0; transform: translateY(-40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInSlideUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes glowText {
+      0%, 100% {
+        text-shadow:
+          0 0 5px #00e0ffaa,
+          0 0 10px #00e0ffbb,
+          0 0 20px #00e0ffcc,
+          0 0 40px #00e0ffdd;
+      }
+      50% {
+        text-shadow:
+          0 0 10px #00c6ffcc,
+          0 0 20px #00c6ffdd,
+          0 0 30px #00c6ffee,
+          0 0 40px #00c6ffff;
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      header.hero {
+        padding: 4rem 1.5rem 3rem;
+      }
+      header.hero h1 {
+        font-size: 2.5rem;
+      }
+      header.hero p {
+        font-size: 1.1rem;
+      }
+      nav {
+        gap: 1.25rem;
+        padding: 0.75rem 1rem;
+      }
+      nav a {
+        font-size: 1rem;
+      }
+      section {
+        padding: 2.5rem 1.5rem;
+      }
+      h2 {
+        font-size: 2rem;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .card {
+        padding: 1.8rem 1.5rem;
+        font-size: 1rem;
+      }
+      .btn {
+        font-size: 1rem;
+        padding: 0.7rem 1.5rem;
+      }
+      .social-links a {
+        font-size: 1.7rem;
+        margin: 0 0.5rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      header.hero h1 {
+        font-size: 2rem;
+      }
+      header.hero p {
+        font-size: 1rem;
+      }
+      nav {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <header class="hero" role="banner">
+      <img class="profile-pic" src="IMG-20250610-WA0022[1].jpg.jpg" alt="Portrait photo of Sudheer" tabindex="0" />
+      <h1>Hi, I'm Sudheer 👋</h1>
+      <p>Cyber Security Enthusiast | Web Developer | Ethical Hacker</p>
+      <a href="#contact" class="btn" role="button">Contact Me</a>
+    </header>
+
+    <nav role="navigation" aria-label="Primary Navigation">
+      <a href="#about" tabindex="0">About</a>
+      <a href="#skills" tabindex="0">Skills</a>
+      <a href="#projects" tabindex="0">Projects</a>
+      <a href="#certs" tabindex="0">Certifications</a>
+      <a href="#contact" tabindex="0">Contact</a>
+    </nav>
+
+    <section id="about" data-aos="fade-up" tabindex="0" aria-labelledby="about-heading">
+      <h2 id="about-heading">About Me</h2>
+      <p style="text-align:center; max-width: 700px; margin: 0 auto;">
+        I'm a Computer Science student specializing in Cyber Security. I'm passionate about ethical hacking, building secure systems, and creating interactive websites.
+      </p>
+    </section>
+
+    <section id="skills" data-aos="zoom-in" tabindex="0" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills</h2>
+      <div class="grid">
+        <div class="card" tabindex="0">Python</div>
+        <div class="card" tabindex="0">HTML &amp; CSS</div>
+        <div class="card" tabindex="0">Ethical Hacking</div>
+        <div class="card" tabindex="0">Penetration Testing</div>
+        <div class="card" tabindex="0">Data Structures</div>
+        <div class="card" tabindex="0">Visual Studio Code</div>
+      </div>
+    </section>
+
+    <section id="projects" data-aos="fade-up" tabindex="0" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      <div class="grid">
+        <div class="card" tabindex="0">
+          <strong>E-commerce Organic Store</strong><br />
+          <a class="btn" href="https://peaceful-bunny-eff4d0.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="View E-commerce Organic Store project">View Project</a>
+        </div>
+        <div class="card" tabindex="0">
+          <strong>Landing Page</strong><br />
+          <a class="btn" href="https://cyberelitelandingpageproject.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="View Landing Page project">View Project</a>
+        </div>
+        <div class="card" tabindex="0">
+          <strong>Image Catcher Game</strong><br />
+          <a class="btn" href="https://5ngame.netlify.app/images/emojiproject/emoji" target="_blank" rel="noopener noreferrer" aria-label="View Image Catcher Game project">View Project</a>
+        </div>
+        <div class="card" tabindex="0">
+          <strong>Shape Clicker Game</strong><br />
+          <a class="btn" href="https://5ngame.netlify.app/images/shapeclickergame/shapeclicker" target="_blank" rel="noopener noreferrer" aria-label="View Shape Clicker Game project">View Project</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="certs" data-aos="fade-up" tabindex="0" aria-labelledby="certifications-heading">
+      <h2 id="certifications-heading">Certifications</h2>
+      <div class="grid">
+        <div class="card" tabindex="0">Ethical Hacking – ResilientShield</div>
+        <div class="card" tabindex="0">Cyber Forensics – Great Learning</div>
+        <div class="card" tabindex="0">Python Basics – Infosys Springboard</div>
+        <div class="card" tabindex="0">Sorting Algorithms – Infosys</div>
+        <div class="card" tabindex="0">Communication Skills – TCS IQN</div>
+        <div class="card" tabindex="0">Cyber Crime Introduction</div>
+      </div>
+    </section>
+
+    <section id="contact" data-aos="fade-up" tabindex="0" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <p style="text-align:center; max-width: 600px; margin: 0 auto;">
+        Reach out to me for collaboration or just to say hi!
+      </p>
+      <p style="text-align:center; margin-top: 0.5rem;">
+        <strong>Email:</strong> 
+        <a href="mailto:donepudi.sudheer18072003@gmail.com" style="color:#00c6ff;" aria-label="Send email to Sudheer">donepudi.sudheer18072003@gmail.com</a>
+      </p>
+      <p style="text-align:center; margin-top: 0.5rem;">
+        <strong>Phone:</strong> +91 7386086366
+      </p>
+      <div class="social-links" aria-label="Social media links">
+        <a href="https://www.linkedin.com/in/sudheer-d-577957310/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><i class="fab fa-linkedin"></i></a>
+        <a href="#" aria-label="GitHub profile"><i class="fab fa-github"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Sudheer. Built with 💙 by Sudheer D.</p>
+  </footer>
+
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 900,
+      easing: 'ease-in-out',
+      once: true,
+      mirror: false
+    });
+  </script>
+</body>
+</html>

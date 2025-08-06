@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sudheer Donepudi - Portfolio</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px;
+      padding: 30px;
+      backdrop-filter: blur(8px);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .avatar {
+      background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      font-size: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: white;
+    }
+
+    .name {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .title {
+      font-size: 1.1rem;
+      color: #ddd;
+      margin-top: 5px;
+    }
+
+    .contact-links {
+      margin-top: 10px;
+    }
+
+    .contact-btn {
+      margin-right: 10px;
+      color: #fff;
+      background: #4ecdc4;
+      padding: 10px;
+      border-radius: 50%;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .contact-btn:hover {
+      background: #ff6b6b;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #ffebcd;
+    }
+
+    .education-list,
+    .projects-grid,
+    .cert-list,
+    .hobbies-list {
+      list-style: none;
+      padding-left: 20px;
+    }
+
+    .projects-grid li {
+      margin-bottom: 10px;
+    }
+
+    a {
+      color: #ffd700;
+      text-decoration: underline;
+    }
+
+    a:hover {
+      color: #fff;
+    }
+
+    .grade {
+      color: #00ffdd;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="avatar">SD</div>
+      <div>
+        <div class="name">Sudheer Donepudi</div>
+        <div class="title">Cybersecurity Enthusiast | Web Developer</div>
+        <div class="contact-links">
+          <a href="https://github.com/" class="contact-btn"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/sudheer-d-577957310/" class="contact-btn"><i class="fab fa-linkedin"></i></a>
+          <a href="mailto:donepudi.sudheer18072003@gmail.com" class="contact-btn"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- About -->
+    <div class="section">
+      <div class="section-title">About Me</div>
+      <p>
+        I am a Computer Science student specializing in Cyber Security, looking to enhance my technical skills and build a professional career by contributing effectively in the tech industry.
+      </p>
+    </div>
+
+    <!-- Education -->
+    <div class="section">
+      <div class="section-title">Education</div>
+      <ul class="education-list">
+        <li>
+          <strong>B.Tech in CSE (Cyber Security)</strong><br>
+          Ramachandra College of Engineering - <span class="grade">80%</span>
+        </li>
+        <li>
+          <strong>Intermediate - MPC</strong><br>
+          Vijaya Junior College, Challapalli - <span class="grade">94.1%</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Projects -->
+    <div class="section">
+      <div class="section-title">Projects</div>
+      <ul class="projects-grid">
+        <li>
+          <strong>E-commerce Website</strong> – 
+          <a href="https://peaceful-bunny-eff4d0.netlify.app/" target="_blank">Visit Site</a>
+        </li>
+        <li>
+          <strong>Landing Page</strong> – 
+          <a href="https://cyberelitelandingpageproject.netlify.app/" target="_blank">Visit Site</a>
+        </li>
+        <li>
+          <strong>Image Catcher Game</strong> – 
+          <a href="https://5ngame.netlify.app/images/emojiproject/emoji" target="_blank">Play Game</a>
+        </li>
+        <li>
+          <strong>Shape Clicker Game</strong> – 
+          <a href="https://5ngame.netlify.app/images/shapeclickergame/shapeclicker" target="_blank">Play Game</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Certifications -->
+    <div class="section">
+      <div class="section-title">Certifications</div>
+      <ul class="cert-list">
+        <li>Ethical Hacking - ResilientShield Cyber Solutions</li>
+        <li>Micro-Certification - ServiceNow</li>
+        <li>Cyber Forensics - Great Learning</li>
+        <li>Python for Beginners - Infosys Springboard</li>
+      </ul>
+    </div>
+
+    <!-- Hobbies -->
+    <div class="section">
+      <div class="section-title">Hobbies</div>
+      <ul class="hobbies-list">
+        <li>Exploring New Tools</li>
+        <li>Gardening</li>
+        <li>Playing Games</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

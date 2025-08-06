@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudheer | Cyber Security Enthusiast</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: url('https://images.unsplash.com/photo-1526378722414-4e0e5e6b81f5?auto=format&fit=crop&w=1400&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: #f1f1f1;
+      backdrop-filter: brightness(0.75);
+    }
+
+    header.hero {
+      background: rgba(0, 0, 0, 0.75);
+      padding: 6rem 2rem;
+      text-align: center;
+      color: #fff;
+    }
+
+    header.hero h1 {
+      font-size: 3.5rem;
+      animation: fadeInDown 1s ease-out;
+    }
+
+    header.hero p {
+      font-size: 1.25rem;
+      margin-top: 1rem;
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    nav {
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      color: #f1f1f1;
+      text-decoration: none;
+      font-weight: 600;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #00c6ff;
+      transform: scale(1.1);
+    }
+
+    section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: auto;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 15px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.5);
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      color: #00c6ff;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: #111827;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transform-style: preserve-3d;
+    }
+
+    .card:hover {
+      transform: rotateY(5deg) scale(1.05);
+      box-shadow: 0 0 20px rgba(0, 198, 255, 0.8);
+    }
+
+    .btn {
+      display: inline-block;
+      background: #00c6ff;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .btn:hover {
+      background: #005eaa;
+      box-shadow: 0 0 15px #00c6ff;
+      transform: translateY(-2px);
+    }
+
+    .social-links a {
+      margin: 0 0.5rem;
+      color: #00c6ff;
+      font-size: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .social-links a:hover {
+      transform: scale(1.3);
+    }
+
+    footer {
+      background: rgba(0, 0, 0, 0.8);
+      color: #e2e8f0;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeInDown {
+      0% { opacity: 0; transform: translateY(-50px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(50px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <h1>Hi, I'm Sudheer 👋</h1>
+    <p>Cyber Security Enthusiast | Web Developer | Ethical Hacker</p>
+    <a href="#contact" class="btn">Contact Me</a>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#certs">Certifications</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="about" data-aos="fade-up">
+    <h2>About Me</h2>
+    <p style="text-align:center">I'm a Computer Science student specializing in Cyber Security. I’m passionate about ethical hacking, building secure systems, and creating interactive websites.</p>
+  </section>
+
+  <section id="skills" data-aos="zoom-in">
+    <h2>Skills</h2>
+    <div class="grid">
+      <div class="card">Python</div>
+      <div class="card">HTML & CSS</div>
+      <div class="card">Ethical Hacking</div>
+      <div class="card">Penetration Testing</div>
+      <div class="card">Data Structures</div>
+      <div class="card">Visual Studio Code</div>
+    </div>
+  </section>
+
+  <section id="projects" data-aos="fade-up">
+    <h2>Projects</h2>
+    <div class="grid">
+      <div class="card">
+        <strong>E-commerce Organic Store</strong><br>
+        <a class="btn" href="https://peaceful-bunny-eff4d0.netlify.app/" target="_blank">View Project</a>
+      </div>
+      <div class="card">
+        <strong>Landing Page</strong><br>
+        <a class="btn" href="https://cyberelitelandingpageproject.netlify.app/" target="_blank">View Project</a>
+      </div>
+      <div class="card">
+        <strong>Image Catcher Game</strong><br>
+        <a class="btn" href="https://5ngame.netlify.app/images/emojiproject/emoji" target="_blank">View Project</a>
+      </div>
+      <div class="card">
+        <strong>Shape Clicker Game</strong><br>
+        <a class="btn" href="https://5ngame.netlify.app/images/shapeclickergame/shapeclicker" target="_blank">View Project</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="certs" data-aos="fade-up">
+    <h2>Certifications</h2>
+    <div class="grid">
+      <div class="card">Ethical Hacking – ResilientShield</div>
+      <div class="card">Cyber Forensics – Great Learning</div>
+      <div class="card">Python Basics – Infosys Springboard</div>
+      <div class="card">Sorting Algorithms – Infosys</div>
+      <div class="card">Communication Skills – TCS IQN</div>
+      <div class="card">Cyber Crime Introduction</div>
+    </div>
+  </section>
+
+  <section id="contact" data-aos="fade-up">
+    <h2>Contact</h2>
+    <p style="text-align:center">Reach out to me for collaboration or just to say hi!</p>
+    <p style="text-align:center"><strong>Email:</strong> <a href="mailto:donepudi.sudheer18072003@gmail.com">donepudi.sudheer18072003@gmail.com</a></p>
+    <p style="text-align:center"><strong>Phone:</strong> +91 7386086366</p>
+    <div class="social-links" style="text-align:center; margin-top:1rem">
+      <a href="https://www.linkedin.com/in/sudheer-d-577957310/" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="#"><i class="fab fa-github"></i></a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Sudheer. Built with 💙 by Sudheer D.</p>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+  </script>
+</body>
+</html>
